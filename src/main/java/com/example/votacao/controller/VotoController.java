@@ -1,0 +1,29 @@
+package com.example.votacao.controller;
+
+import com.example.votacao.dto.RegistrarVotoRequest;
+import com.example.votacao.dto.VotoResponse;
+import com.example.votacao.service.VotoService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/v1/pautas/{pautaId}/votos")
+@RequiredArgsConstructor
+public class VotoController {
+
+    private final VotoService votoService;
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public VotoResponse votar(@PathVariable Long pautaId,
+                              @Valid @RequestBody RegistrarVotoRequest request) {
+        return votoService.registrar(pautaId, request);
+    }
+}
